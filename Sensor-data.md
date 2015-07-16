@@ -2,6 +2,8 @@
 
 ## Create sensor
 
+The `/sensors/` route is used to create a new sensor. You need to send the `X-Sensor-Version` HTTP header. As payload an `email` field is needed. The `name` field is optional.
+
 ```
 POST http://data.example.org/sensors/
 
@@ -14,9 +16,9 @@ email:user@example.org
 name:My sensor name
 ```
 
-Parameter `name` is optional.
-
 Response:
+
+The response contains `apikey` which is the private token which needs to be send in every following request to this sensor to add sensor values. `uuid` is the id of the created sensor.
 
 ```
 apikey:abcdef0123456789
@@ -24,6 +26,9 @@ uuid:20b79b2689f8b9716
 ```
 
 ## Add sensor values
+
+The route `/sensors/{uuid}` adds new values to the sensor. The HTTP headers `X-Sensor-Api-Key` and `X-Sensor-Version` are mandatory. The payload is CSV containing the sensor ID as first column, the sensor type ID as second column, and the value of the sensor as third column.
+
 ```
 POST http://data.example.org/sensors/20b79b2689f8b9716
 
@@ -36,5 +41,3 @@ Content-Type: text/csv
 1,3,12.5
 2,5,123
 ```
-
-Payload is CSV data with ID, sensor type ID and value.
