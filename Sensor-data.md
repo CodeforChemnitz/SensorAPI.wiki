@@ -5,7 +5,7 @@
 The `/sensors/` route is used to create a new sensor. You need to send the `X-Sensor-Version` HTTP header. As payload an `email` field is needed. The `name` field is optional.
 
 ```
-POST http://data.example.org/sensors/
+POST http://data.example.org/sensors
 
 HTTP/1.1
 Host: data.example.org
