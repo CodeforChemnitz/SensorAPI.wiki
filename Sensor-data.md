@@ -11,7 +11,10 @@ X-Sensor-Version: 1
 Content-Type: text/plain
 
 email:user@example.org
+name:My sensor name
 ```
+
+Parameter `name` is optional.
 
 Response:
 
