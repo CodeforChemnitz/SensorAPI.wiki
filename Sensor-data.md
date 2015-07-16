@@ -22,6 +22,7 @@ The response contains `apikey` which is the private token which needs to be send
 
 ```
 HTTP/1.1 200 Success
+
 apikey:abcdef0123456789
 uuid:20b79b2689f8b9716
 ```
