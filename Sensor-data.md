@@ -3,7 +3,7 @@
 ## Create sensor
 
 ```
-POST http://data.example.org/sensor/
+POST http://data.example.org/sensors/
 
 HTTP/1.1
 Host: data.example.org
