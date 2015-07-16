@@ -1,11 +1,32 @@
 # API
 
+## Create sensor
+
 ```
-POST http://bla.data.de/sensors/20b79b2689f8b9716
+POST http://data.example.org/sensor/
 
 HTTP/1.1
-Host: bla.data.de
-X-Sensor-Api-Key: sdas
+Host: data.example.org
+X-Sensor-Version: 1
+Content-Type: text/plain
+
+email:user@example.org
+```
+
+Response:
+
+```
+apikey:abcdef0123456789
+uuid:20b79b2689f8b9716
+```
+
+## Add sensor values
+```
+POST http://data.example.org/sensors/20b79b2689f8b9716
+
+HTTP/1.1
+Host: data.example.org
+X-Sensor-Api-Key: abcdef0123456789
 X-Sensor-Version: 1
 Content-Type: text/csv
 
