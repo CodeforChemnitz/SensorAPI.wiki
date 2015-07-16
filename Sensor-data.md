@@ -16,13 +16,22 @@ email:user@example.org
 name:My sensor name
 ```
 
-Response:
+### Response:
 
 The response contains `apikey` which is the private token which needs to be send in every following request to this sensor to add sensor values. `uuid` is the id of the created sensor.
 
 ```
+HTTP/1.1 200 Success
 apikey:abcdef0123456789
 uuid:20b79b2689f8b9716
+```
+
+##### Failure
+
+If the provided email address is not registered to any user following response is send.
+
+```
+HTTP/1.1 412 Precondition Failed
 ```
 
 ## Add sensor values
